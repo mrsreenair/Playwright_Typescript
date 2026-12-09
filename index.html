@@ -112,6 +112,10 @@ strong{color:var(--ts)}
 .qa[open] summary{border-bottom:1px solid var(--line)}
 .qa div{padding:12px 16px 14px 44px}
 mark{background:color-mix(in srgb,var(--py) 45%,transparent);color:inherit;border-radius:3px}
+.qa .lvl{flex:none;min-width:62px;text-align:center;font:600 11px "JetBrains Mono";padding:2px 6px;border-radius:6px;border:1px solid currentColor}
+.lvl.easy{color:var(--tick)}.lvl.medium{color:var(--py)}.lvl.hard{color:light-dark(#c0392b,#ff7b72)}
+.qa div p:first-child{margin-top:0}.qa div p:last-child{margin-bottom:0}
+.qa .cb{padding:0;margin:10px 0}
 footer{color:var(--mute);font-size:14px;padding-top:10px}
 </style>
 <main id="main">
@@ -317,7 +321,11 @@ console.log(user.email);
 basket = Basket(&quot;Sree&quot;)
 </code></pre>
 <pre><code class="language-typescript">class Basket {
-  constructor(private readonly owner: string) {}
+  readonly owner: string;
+
+  constructor(owner: string) {
+    this.owner = owner;
+  }
 }
 
 const basket = new Basket(&quot;Sree&quot;);
@@ -652,6 +660,14 @@ npx playwright test
 <li>Make a folder, run <code>npm init playwright@latest</code> in it, and choose TypeScript.</li>
 <li>Run <code>npx playwright test</code>, then <code>npx playwright show-report</code>, and find <code>package.json</code> and <code>node_modules</code> in the folder.</li>
 </ol>
+<h2 id="tools-iq">Interview questions</h2>
+<p>Easy, medium and hard questions an interviewer might ask on this topic. Answer out loud first, then click to check.</p>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>What is Node.js, and what is it in Python terms?</summary><div><p>Node.js runs JavaScript (and now TypeScript) outside the browser, on your computer or a server. It is the same idea as the <code>python</code> interpreter. Inside it is V8, the JavaScript engine from Chrome.</p></div></details>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>What is the difference between npm and npx?</summary><div><p><code>npm</code> installs packages and runs the scripts in <code>package.json</code>, like <code>pip</code>. <code>npx</code> runs a command from a package: it looks in this project's <code>node_modules</code> first, and if the tool is not there it offers to download it for one run. Think <code>python -m pytest</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>What is the difference between dependencies and devDependencies?</summary><div><p><code>dependencies</code> are needed when the app runs. <code>devDependencies</code> (installed with <code>-D</code>) are only needed while you build or test, such as <code>typescript</code> and <code>@playwright/test</code>. A test project usually has almost everything in devDependencies, because the tests are never shipped to users.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>What is package-lock.json, and should it go into git?</summary><div><p><code>package.json</code> says which versions you accept, for example <code>^1.48.0</code>. <code>package-lock.json</code> records the exact version of every package that was installed, including the packages your packages need. Yes, commit it, so every laptop and the CI server get the same versions. It is like a full <code>pip freeze</code> that npm keeps up to date for you.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>What is the difference between npm install and npm ci, and which one belongs in a CI pipeline?</summary><div><p><code>npm install</code> reads <code>package.json</code>, may update the lock file, and keeps what is already in <code>node_modules</code>. <code>npm ci</code> deletes <code>node_modules</code>, installs exactly what the lock file says, never changes the lock file, and fails if the lock file and <code>package.json</code> disagree. Use <code>npm ci</code> in CI, because it is repeatable. In a Playwright pipeline you then run <code>npx playwright install --with-deps</code> to get the browsers.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>What do ^1.2.3 and ~1.2.3 mean in package.json?</summary><div><p>Versions are <code>major.minor.patch</code>. <code>^1.2.3</code> accepts any 1.x.x from 1.2.3 up, but not 2.0.0. <code>~1.2.3</code> accepts only patch updates: 1.2.x, but not 1.3.0. A plain <code>1.2.3</code> means exactly that version. One trap: for versions below 1, <code>^0.2.3</code> only accepts 0.2.x, because in 0.x a minor change may break things.</p></div></details>
 <div class="pager"><a class="pn" href="#overview">← Overview: side by side</a><a class="pn" href="#setup">Your first TypeScript project →</a></div></section>
 <section id="setup" data-title="Your first TypeScript project">
 <div class="sec-head"><h1><span class="num">01b</span>Your first TypeScript project</h1>
@@ -926,6 +942,14 @@ dist/
 <li>Run <code>npm run dev</code>, change the greeting in <code>greet.ts</code>, save, and watch it rerun by itself.</li>
 <li>Delete the <code>node_modules</code> folder, run <code>npm install</code>, and check that <code>npm start</code> still works.</li>
 </ol>
+<h2 id="setup-iq">Interview questions</h2>
+<p>Easy, medium and hard questions an interviewer might ask on this topic. Answer out loud first, then click to check.</p>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>If Node can run .ts files directly, why do you still need tsc?</summary><div><p>Because Node does not check types. It just deletes the type annotations and runs what is left, even if the types are wrong. <code>tsc</code> is the only thing that checks. So you run <code>npx tsc --noEmit</code> first, then <code>node</code>. It is the same as running <code>mypy</code> before <code>python</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>What is tsconfig.json?</summary><div><p>The settings file for the TypeScript checker: which files to check, how strict to be, and where to write built JavaScript. The nearest Python match is the <code>[tool.mypy]</code> part of <code>pyproject.toml</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>What does "strict": true turn on?</summary><div><p>A group of checks. The two that matter most:</p><ul><li><code>noImplicitAny</code>: if TypeScript cannot work out a type, it is an error instead of quietly using <code>any</code>.</li><li><code>strictNullChecks</code>: <code>null</code> and <code>undefined</code> are their own types, so you must handle "maybe missing" values before using them.</li></ul><p>It also turns on stricter checks for functions, <code>this</code>, class properties and <code>catch</code> variables. Always keep it on in new projects.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>Why must your imports end in .ts, like "./greet.ts"?</summary><div><p>Node's modern module system loads exactly the file path you give it. It does not guess the ending the way Python finds <code>greet.py</code> from <code>import greet</code>. Because Node runs your <code>.ts</code> files directly, the import must name the <code>.ts</code> file. The <code>rewriteRelativeImportExtensions</code> setting makes <code>tsc</code> change them to <code>.js</code> when it builds.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>What does erasableSyntaxOnly do, and what does it forbid?</summary><div><p>Node runs TypeScript by erasing the types and nothing else. Some TypeScript features are not just types: they create real JavaScript code. Node cannot run those, so this setting makes <code>tsc</code> report them as errors. The main ones are:</p><ul><li><code>enum</code>. Use a union instead: <code>type Browser = "chromium" | "firefox";</code></li><li>Constructor shortcuts like <code>constructor(private page: Page)</code>. Write the property and <code>this.page = page</code> instead.</li><li><code>namespace</code> blocks that contain code.</li></ul></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>What is the difference between "type": "module" and CommonJS?</summary><div><p>They are two module systems. CommonJS is the old Node style: <code>require()</code> and <code>module.exports</code>. ES modules are the modern standard: <code>import</code> and <code>export</code>. <code>"type": "module"</code> in <code>package.json</code> tells Node to treat your files as ES modules. With <code>"module": "nodenext"</code>, <code>tsc</code> reads the same setting, which is why forgetting it gives errors about CommonJS.</p></div></details>
 <div class="pager"><a class="pn" href="#tools">← Tools: npm and Node</a><a class="pn" href="#variables">Variables →</a></div></section>
 <section id="variables" data-title="Variables">
 <div class="sec-head"><h1><span class="num">02</span>Variables</h1>
@@ -1000,6 +1024,30 @@ attempts = attempts + 1;
 <li>Try to change the <code>const</code> and read the error message.</li>
 <li>Rename a Python variable <code>first_name</code> the TypeScript way.</li>
 </ol>
+<h2 id="variables-iq">Interview questions</h2>
+<p>Easy, medium and hard questions an interviewer might ask on this topic. Answer out loud first, then click to check.</p>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>What is the difference between let, const and var?</summary><div><p><code>const</code> cannot be given a new value. <code>let</code> can. Both only exist inside the <code>{ }</code> block where they are made. <code>var</code> is the old way with confusing rules; don't use it. Rule: use <code>const</code> by default, and <code>let</code> only when the value must change.</p></div></details>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>Does const make an object or array unchangeable?</summary><div><p>No. <code>const</code> only stops you pointing the name at something new. You can still change what is inside.</p><pre><code class="language-typescript">const tags = [&quot;smoke&quot;];
+tags.push(&quot;login&quot;);   // allowed
+tags = [];            // error: cannot assign to a const
+</code></pre><p>To stop changes inside, use <code>readonly</code> types, <code>as const</code>, or <code>Object.freeze()</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>What is type inference? Give an example.</summary><div><p>TypeScript works out the type from the value, so you don't have to write it.</p><pre><code class="language-typescript">let count = 5;        // number
+const name = &quot;Sree&quot;;  // the exact type &quot;Sree&quot;, because a const never changes
+count = &quot;five&quot;;       // error: string is not number
+</code></pre><p>Write the type yourself when there is no starting value, for function inputs, and when you want to be clear.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>What is block scope, and how is it different from Python?</summary><div><p>In TypeScript, <code>let</code> and <code>const</code> only exist inside the nearest <code>{ }</code>. In Python, a variable made inside an <code>if</code> or <code>for</code> is still there after it.</p><pre><code class="language-typescript">if (true) {
+  const message = &quot;hi&quot;;
+}
+console.log(message); // error: Cannot find name &#x27;message&#x27;
+</code></pre><p>In Python, the same code prints <code>hi</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>Why is var avoided? Show the classic bug.</summary><div><p><code>var</code> belongs to the whole function, not the block, so every loop round shares one variable:</p><pre><code class="language-typescript">for (var i = 0; i &lt; 3; i++) {
+  setTimeout(() =&gt; console.log(i), 0);
+}
+// prints 3 3 3
+</code></pre><p>With <code>let</code>, each round gets its own <code>i</code>, so it prints 0 1 2. <code>var</code> is also "hoisted": you can use it before the line that makes it, and get <code>undefined</code> instead of an error.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>What is the temporal dead zone?</summary><div><p>The time between the start of a block and the line that declares a <code>let</code> or <code>const</code>. Using the name in that time throws a <code>ReferenceError</code>.</p><pre><code class="language-typescript">console.log(a); // ReferenceError: Cannot access &#x27;a&#x27; before initialization
+let a = 1;
+</code></pre><p>With <code>var</code> you would get <code>undefined</code>, which hides the mistake. The error is the safer behaviour.</p></div></details>
 <div class="pager"><a class="pn" href="#setup">← Your first TypeScript project</a><a class="pn" href="#types">Data types →</a></div></section>
 <section id="types" data-title="Data types">
 <div class="sec-head"><h1><span class="num">03</span>Data types</h1>
@@ -1101,6 +1149,28 @@ console.log(Array.isArray([1, 2])); // true
 <li>Put text into the number variable and read the error.</li>
 <li>Make a variable that can hold a string or null.</li>
 </ol>
+<h2 id="types-iq">Interview questions</h2>
+<p>Easy, medium and hard questions an interviewer might ask on this topic. Answer out loud first, then click to check.</p>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>Name the basic types in TypeScript.</summary><div><p><code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>, <code>undefined</code>, plus arrays like <code>string[]</code> and objects. Less common: <code>bigint</code> and <code>symbol</code>. Special ones: <code>any</code>, <code>unknown</code>, <code>void</code> and <code>never</code>. Note there is no <code>int</code> or <code>float</code>: <code>number</code> covers both.</p></div></details>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>What is a union type?</summary><div><p>A value that can be one of several types, written with <code>|</code>.</p><pre><code class="language-typescript">let id: string | number = 42;
+id = &quot;abc-42&quot;; // also fine
+</code></pre><p>It is the same as <code>str | int</code> in Python type hints.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>What is the difference between any and unknown?</summary><div><p>Both can hold anything. <code>any</code> switches checking off, so you can do anything with it, including mistakes. <code>unknown</code> makes you check the type before you use it.</p><pre><code class="language-typescript">const a: any = &quot;hi&quot;;
+a.foo();                 // no error, crashes when it runs
+
+const u: unknown = &quot;hi&quot;;
+u.toUpperCase();         // error
+if (typeof u === &quot;string&quot;) u.toUpperCase(); // fine
+</code></pre><p>Prefer <code>unknown</code>, for example for parsed JSON or caught errors.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>What is the difference between null and undefined?</summary><div><p><code>undefined</code> means "never given a value": a missing property, a missing function input, a function that returns nothing. <code>null</code> means "empty on purpose". Python only has <code>None</code>. <code>value ?? "default"</code> handles both, and so does <code>value == null</code> (the only good use of <code>==</code>).</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>What is type narrowing? Show an example.</summary><div><p>TypeScript follows your checks and makes the type more exact inside each branch.</p><pre><code class="language-typescript">function show(id: string | number): string {
+  if (typeof id === &quot;string&quot;) {
+    return id.toUpperCase(); // here id is string
+  }
+  return id.toFixed(0);      // here id is number
+}
+</code></pre><p>Other ways to narrow: <code>instanceof</code>, <code>"key" in obj</code>, checking for <code>null</code>, and a shared field like <code>kind</code> (a "discriminated union").</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>What is the difference between type and interface?</summary><div><p>Both can describe the shape of an object. An <code>interface</code> can be extended with <code>extends</code>, and two interfaces with the same name merge into one. A <code>type</code> can describe things an interface cannot: unions (<code>"pass" | "fail"</code>), tuples, and types built from other types. A common rule: <code>interface</code> for object shapes, <code>type</code> for everything else. Either answer is fine in an interview if you can explain why.</p></div></details>
 <div class="pager"><a class="pn" href="#variables">← Variables</a><a class="pn" href="#strings">Strings →</a></div></section>
 <section id="strings" data-title="Strings">
 <div class="sec-head"><h1><span class="num">04</span>Strings</h1>
@@ -1243,6 +1313,31 @@ const heading = &quot;  Apple Juice  &quot;.trim();
 <li>Print the length of the sentence and the sentence in upper case.</li>
 <li>Split <code>"smoke,login,basket"</code> into an array, then join it back with " | ".</li>
 </ol>
+<h2 id="strings-iq">Interview questions</h2>
+<p>Easy, medium and hard questions an interviewer might ask on this topic. Answer out loud first, then click to check.</p>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>How do you put a variable inside a string?</summary><div><p>Use backticks and <code>${ }</code>. This is a "template literal", the same as a Python f-string.</p><pre><code class="language-typescript">const name = &quot;Sree&quot;;
+console.log(`Hello, ${name}! 2 + 2 = ${2 + 2}`);
+</code></pre></div></details>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>Is there a difference between single quotes, double quotes and backticks?</summary><div><p>Single and double quotes are the same. Pick one and stay with it. Backticks are different: they allow <code>${ }</code> and can span several lines.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>How do you check if a string contains some text?</summary><div><p><code>text.includes("login")</code>. Also <code>startsWith()</code> and <code>endsWith()</code>. Python uses <code>"login" in text</code>. All of them are case-sensitive, so use <code>text.toLowerCase().includes("login")</code> to ignore case.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>Can you change a string after it is made?</summary><div><p>No. Strings cannot be changed, just like in Python. Methods give back a new string.</p><pre><code class="language-typescript">const s = &quot;hello&quot;;
+s.toUpperCase();      // returns &quot;HELLO&quot;, but s is still &quot;hello&quot;
+const t = s.toUpperCase(); // keep the result
+</code></pre></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>Reverse a string.</summary><div><pre><code class="language-typescript">function reverse(s: string): string {
+  return [...s].reverse().join(&quot;&quot;);
+}
+</code></pre><p>Python: <code>s[::-1]</code>. Strings have no <code>reverse()</code>, so you turn it into an array, reverse that, and join it. <code>[...s]</code> is safer than <code>s.split("")</code> because it keeps emoji in one piece.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>Count how many times each character appears in a string.</summary><div><pre><code class="language-typescript">function countChars(s: string): Record&lt;string, number&gt; {
+  const counts: Record&lt;string, number&gt; = {};
+  for (const ch of s) {
+    counts[ch] = (counts[ch] ?? 0) + 1;
+  }
+  return counts;
+}
+
+countChars(&quot;hello&quot;); // { h: 1, e: 1, l: 2, o: 1 }
+</code></pre><p>Python: <code>collections.Counter(s)</code>. TypeScript has no Counter, so you build it with a loop. <code>?? 0</code> starts a new letter at zero. You could use a <code>Map</code> instead of an object.</p></div></details>
 <div class="pager"><a class="pn" href="#types">← Data types</a><a class="pn" href="#conditions">Conditions →</a></div></section>
 <section id="conditions" data-title="Conditions">
 <div class="sec-head"><h1><span class="num">05</span>Conditions</h1>
@@ -1356,6 +1451,31 @@ if (items.length === 0) {
 <li>Write one ternary that sets <code>result</code> to "adult" or "child" from an age.</li>
 <li>Check that a string is not empty and starts with "http".</li>
 </ol>
+<h2 id="conditions-iq">Interview questions</h2>
+<p>Easy, medium and hard questions an interviewer might ask on this topic. Answer out loud first, then click to check.</p>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>What is the difference between == and ===?</summary><div><p><code>===</code> checks the value and the type. <code>==</code> converts types first, which gives surprises: <code>0 == "0"</code> is true and <code>"" == 0</code> is true. Always use <code>===</code> and <code>!==</code>. Python's <code>==</code> behaves like <code>===</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>How do you write and, or and not?</summary><div><p><code>&amp;&amp;</code>, <code>||</code> and <code>!</code>. So Python's <code>if a and not b:</code> becomes <code>if (a &amp;&amp; !b) { }</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>Which values count as false? What is different from Python?</summary><div><p><code>false</code>, <code>0</code>, <code>""</code>, <code>null</code>, <code>undefined</code> and <code>NaN</code> (and <code>-0</code> and <code>0n</code>). Everything else counts as true. The trap for Python people: an empty array <code>[]</code> and an empty object <code>{}</code> count as <strong>true</strong>. To check for an empty list, use <code>if (items.length === 0)</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>What is the difference between || and ??</summary><div><p><code>a || b</code> gives <code>b</code> when <code>a</code> is any false-like value, including <code>0</code> and <code>""</code>. <code>a ?? b</code> gives <code>b</code> only when <code>a</code> is <code>null</code> or <code>undefined</code>.</p><pre><code class="language-typescript">const timeout = 0;
+timeout || 5000; // 5000, wrong if 0 was meant
+timeout ?? 5000; // 0
+</code></pre><p>Use <code>??</code> for default values.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>What is optional chaining, and when do you use it?</summary><div><p><code>?.</code> stops and gives <code>undefined</code> if the thing before it is <code>null</code> or <code>undefined</code>, instead of crashing.</p><pre><code class="language-typescript">const city = user?.address?.city ?? &quot;unknown&quot;;
+</code></pre><p>Without it, you would get "Cannot read properties of undefined". It also works for calls: <code>callback?.()</code>. Use it for data that may really be missing, such as an API response. Don't scatter it everywhere to hide bugs.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>Write a switch that the compiler forces you to keep complete.</summary><div><pre><code class="language-typescript">type Browser = &quot;chromium&quot; | &quot;firefox&quot; | &quot;webkit&quot;;
+
+function label(b: Browser): string {
+  switch (b) {
+    case &quot;chromium&quot;: return &quot;Chrome&quot;;
+    case &quot;firefox&quot;:  return &quot;Firefox&quot;;
+    case &quot;webkit&quot;:   return &quot;Safari&quot;;
+    default: {
+      const unreachable: never = b;
+      return unreachable;
+    }
+  }
+}
+</code></pre><p>If someone adds <code>"edge"</code> to <code>Browser</code> and forgets a case, the <code>never</code> line becomes an error. Also remember: without <code>return</code> or <code>break</code>, a <code>case</code> falls through into the next one. Python's <code>match</code> never does that.</p></div></details>
 <div class="pager"><a class="pn" href="#strings">← Strings</a><a class="pn" href="#loops">Loops →</a></div></section>
 <section id="loops" data-title="Loops">
 <div class="sec-head"><h1><span class="num">06</span>Loops</h1>
@@ -1458,6 +1578,42 @@ for (const path of pages) {
 <li>Print the numbers 1 to 5 with a counting loop.</li>
 <li>Add up <code>[5, 12, 8]</code> with a loop and print the total.</li>
 </ol>
+<h2 id="loops-iq">Interview questions</h2>
+<p>Easy, medium and hard questions an interviewer might ask on this topic. Answer out loud first, then click to check.</p>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>What is the difference between for...of and for...in?</summary><div><p><code>for (const x of items)</code> gives the values, like Python's <code>for x in items</code>. <code>for (const k in obj)</code> gives the keys, as strings, and on an array that means the positions <code>"0"</code>, <code>"1"</code>, and so on. Memory trick: <strong>of for values, in for keys</strong>. For arrays, use <code>of</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>How do you get the position as well as the value, like Python's enumerate?</summary><div><pre><code class="language-typescript">for (const [i, browser] of browsers.entries()) {
+  console.log(i, browser);
+}
+</code></pre><p>Or the classic counting loop: <code>for (let i = 0; i &lt; browsers.length; i++)</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>How do you loop over the keys and values of an object?</summary><div><p><code>Object.entries()</code>, which is Python's <code>dict.items()</code>.</p><pre><code class="language-typescript">const scores = { sree: 9, anna: 7 };
+for (const [name, score] of Object.entries(scores)) {
+  console.log(`${name}: ${score}`);
+}
+</code></pre><p>There is also <code>Object.keys()</code> and <code>Object.values()</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>Explain each part of for (let i = 0; i &lt; 5; i++).</summary><div><p><code>let i = 0</code> runs once at the start. <code>i &lt; 5</code> is checked before every round; when it is false, the loop stops. <code>i++</code> runs after every round and adds 1. Python's version is <code>for i in range(5):</code>. <code>break</code> and <code>continue</code> work the same as in Python.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>Why is await inside forEach a bug? What do you use instead?</summary><div><p><code>forEach</code> does not wait for <code>async</code> functions. It starts them all and moves straight on, so the test continues before the work is done.</p><pre><code class="language-typescript">// Wrong: does not wait
+urls.forEach(async (url) =&gt; { await page.goto(url); });
+
+// One at a time
+for (const url of urls) {
+  await page.goto(url);
+}
+
+// All at once, when that is safe
+await Promise.all(urls.map((url) =&gt; request.get(url)));
+</code></pre><p>In a Playwright test, one page can only be at one URL, so use <code>for...of</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>Find the duplicates in an array.</summary><div><pre><code class="language-typescript">function duplicates&lt;T&gt;(items: T[]): T[] {
+  const seen = new Set&lt;T&gt;();
+  const dupes = new Set&lt;T&gt;();
+  for (const item of items) {
+    if (seen.has(item)) dupes.add(item);
+    else seen.add(item);
+  }
+  return [...dupes];
+}
+
+duplicates([1, 2, 2, 3, 3, 3]); // [2, 3]
+</code></pre><p>One pass, and a <code>Set</code> lookup is fast, so it is O(n). Two nested loops would be O(n²). Say that out loud in an interview.</p></div></details>
 <div class="pager"><a class="pn" href="#conditions">← Conditions</a><a class="pn" href="#functions">Functions →</a></div></section>
 <section id="functions" data-title="Functions">
 <div class="sec-head"><h1><span class="num">07</span>Functions</h1>
@@ -1552,6 +1708,40 @@ const double = (n: number): number =&gt; n * 2;
 <li>Write the same as an arrow function.</li>
 <li>Write <code>isEven(n)</code> that returns a boolean.</li>
 </ol>
+<h2 id="functions-iq">Interview questions</h2>
+<p>Easy, medium and hard questions an interviewer might ask on this topic. Answer out loud first, then click to check.</p>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>How do you write a function with types?</summary><div><p>Type each input and, ideally, the return value.</p><pre><code class="language-typescript">function add(a: number, b: number): number {
+  return a + b;
+}
+</code></pre><p>Python: <code>def add(a: int, b: int) -&gt; int:</code>. The difference: TypeScript checks these, Python only does if you run mypy.</p></div></details>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>What is an arrow function?</summary><div><p>A shorter way to write a function, often used when passing one to another function.</p><pre><code class="language-typescript">const add = (a: number, b: number): number =&gt; a + b;
+</code></pre><p>It is like Python's <code>lambda</code>, but it can also have a full body in <code>{ }</code>. Every Playwright test body is one: <code>async ({ page }) =&gt; { ... }</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>How do you make an input optional or give it a default?</summary><div><pre><code class="language-typescript">function greet(name: string, role: string = &quot;tester&quot;, team?: string): string {
+  return team ? `${name}, ${role} in ${team}` : `${name}, ${role}`;
+}
+</code></pre><p><code>role = "tester"</code> is a default, as in Python. <code>team?</code> means it can be left out, and then it is <code>undefined</code>. Optional inputs must come after the required ones.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>What does void mean as a return type?</summary><div><p>The function does not return a useful value. Python's <code>-&gt; None</code>. An async function that returns nothing has the type <code>Promise&lt;void&gt;</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>Write a helper that retries an async action up to n times.</summary><div><pre><code class="language-typescript">async function retry&lt;T&gt;(action: () =&gt; Promise&lt;T&gt;, times: number): Promise&lt;T&gt; {
+  let lastError: unknown;
+  for (let i = 0; i &lt; times; i++) {
+    try {
+      return await action();
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError;
+}
+
+const data = await retry(() =&gt; fetchUser(1), 3);
+</code></pre><p>Talking points: it takes a function as input (a "callback"), it is generic so it keeps the result type, and the <code>await</code> inside <code>try</code> is needed, or the error escapes the <code>catch</code>. In Playwright, prefer built-in retries and <code>expect.poll</code> before writing your own.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>What are generics?</summary><div><p>A way to write one function or class that works for many types while keeping the exact type.</p><pre><code class="language-typescript">function first&lt;T&gt;(items: T[]): T | undefined {
+  return items[0];
+}
+
+const a = first([&quot;x&quot;, &quot;y&quot;]); // string | undefined
+const b = first([1, 2]);     // number | undefined
+</code></pre><p><code>T</code> is a type that is filled in when you call the function. Python's version is <code>TypeVar</code>, or <code>def first[T](items: list[T]) -&gt; T</code> in Python 3.12. Using <code>any</code> instead would lose the type.</p></div></details>
 <div class="pager"><a class="pn" href="#loops">← Loops</a><a class="pn" href="#arrays">Arrays (lists) →</a></div></section>
 <section id="arrays" data-title="Arrays (lists)">
 <div class="sec-head"><h1><span class="num">08</span>Arrays (lists)</h1>
@@ -1684,6 +1874,23 @@ console.log(withA.length); // 1
 <li>Use <code>filter</code> to keep only the numbers over 10 from <code>[4, 15, 9, 22]</code>.</li>
 <li>Use <code>map</code> to turn <code>["a", "b"]</code> into <code>["A", "B"]</code>.</li>
 </ol>
+<h2 id="arrays-iq">Interview questions</h2>
+<p>Easy, medium and hard questions an interviewer might ask on this topic. Answer out loud first, then click to check.</p>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>How do you write the type of an array?</summary><div><p><code>string[]</code> or <code>Array&lt;string&gt;</code>. They mean the same thing. For mixed items: <code>(string | number)[]</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>How do you add, remove and count items?</summary><div><p><code>push(x)</code> adds to the end (Python's <code>append</code>). <code>pop()</code> removes the last item. <code>shift()</code> and <code>unshift(x)</code> remove and add at the start. <code>items.length</code> gives the count; it is a property, not a function like <code>len()</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>What do map, filter and reduce do?</summary><div><pre><code class="language-typescript">const prices = [5, 12, 30];
+prices.map((p) =&gt; p * 2);          // [10, 24, 60]   change every item
+prices.filter((p) =&gt; p &gt; 10);      // [12, 30]       keep some items
+prices.reduce((sum, p) =&gt; sum + p, 0); // 47         combine into one value
+</code></pre><p>In Python you would use list comprehensions and <code>sum()</code>. None of these change the original array.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>Why doesn't const b = a copy an array? How do you copy it?</summary><div><p>Both names point to the same array, so changing <code>b</code> changes <code>a</code>. Python lists behave the same way. Copy with spread:</p><pre><code class="language-typescript">const b = [...a];             // shallow copy
+const deep = structuredClone(a); // copies nested arrays and objects too
+</code></pre><p>A shallow copy shares any objects inside it.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>Remove duplicates from an array.</summary><div><pre><code class="language-typescript">const unique = [...new Set([3, 1, 3, 2, 1])]; // [3, 1, 2]
+</code></pre><p>A <code>Set</code> only keeps one of each value, and it keeps the original order (Python's <code>list(set(x))</code> does not promise order). This works for strings and numbers. For objects, two objects with the same content are still different, so you would filter by a key instead.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>What is wrong with [10, 2, 1].sort()?</summary><div><p>It gives <code>[1, 10, 2]</code>, because by default <code>sort()</code> compares items as text. Give it a compare function:</p><pre><code class="language-typescript">const nums = [10, 2, 1];
+nums.sort((a, b) =&gt; a - b); // [1, 2, 10]
+</code></pre><p>Also, <code>sort()</code> changes the original array, unlike Python's <code>sorted()</code>. <code>toSorted()</code> returns a new sorted array and leaves the original alone.</p></div></details>
 <div class="pager"><a class="pn" href="#functions">← Functions</a><a class="pn" href="#objects">Objects (dicts) →</a></div></section>
 <section id="objects" data-title="Objects (dicts)">
 <div class="sec-head"><h1><span class="num">09</span>Objects (dicts)</h1>
@@ -1804,6 +2011,26 @@ console.log(response.body.user.email);
 <li>Write an interface <code>Product</code> for it and add the type to the variable.</li>
 <li>Take <code>name</code> and <code>price</code> out with destructuring and print them.</li>
 </ol>
+<h2 id="objects-iq">Interview questions</h2>
+<p>Easy, medium and hard questions an interviewer might ask on this topic. Answer out loud first, then click to check.</p>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>How is a TypeScript object like a Python dictionary, and how is it different?</summary><div><p>Both store values by key. In TypeScript you usually read with a dot, <code>user.name</code>, and keys don't need quotes. The bigger difference: TypeScript knows the shape, so <code>user.nmae</code> is a type error, while in Python a typo in <code>user["nmae"]</code> only fails when it runs.</p></div></details>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>What is an interface?</summary><div><p>A description of an object's shape: which keys, and the type of each.</p><pre><code class="language-typescript">interface User {
+  name: string;
+  age: number;
+  email?: string;      // optional
+  readonly id: number; // cannot be changed
+}
+</code></pre><p>It is like a Python <code>TypedDict</code> or <code>dataclass</code> without the runtime part. It disappears when the code runs.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>What is destructuring? Where do you see it in Playwright?</summary><div><p>Taking values out of an object into variables in one line.</p><pre><code class="language-typescript">const { name, age } = user;
+const { email = &quot;none&quot; } = user;     // with a default
+const { name: userName } = user;     // with a new name
+</code></pre><p>Every Playwright test uses it: in <code>async ({ page }) =&gt;</code>, Playwright passes an object of fixtures and you take out <code>page</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>How do you copy or merge two objects?</summary><div><p>With spread. Later keys win.</p><pre><code class="language-typescript">const defaults = { timeout: 5000, headless: true };
+const settings = { ...defaults, headless: false };
+// { timeout: 5000, headless: false }
+</code></pre><p>Python: <code>{**defaults, "headless": False}</code> or <code>defaults | {...}</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>What is the difference between a shallow and a deep copy?</summary><div><p>A shallow copy (<code>{ ...obj }</code>) copies the top level only. Nested objects are shared, so changing <code>copy.address.city</code> also changes the original. A deep copy copies everything: use <code>structuredClone(obj)</code>. The older trick <code>JSON.parse(JSON.stringify(obj))</code> loses dates, <code>undefined</code> values and functions. Python has the same split: <code>copy.copy</code> and <code>copy.deepcopy</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>When would you use a Map instead of a plain object?</summary><div><p>Use a <code>Map</code> when keys are added and removed while the program runs, when keys are not strings, or when you need the size: <code>map.size</code>, <code>map.get(k)</code>, <code>map.set(k, v)</code>, <code>map.has(k)</code>. Use a plain object (typed with an interface or <code>Record&lt;string, number&gt;</code>) for data with known keys, and for anything that becomes JSON, because a <code>Map</code> does not turn into JSON by itself.</p></div></details>
 <div class="pager"><a class="pn" href="#arrays">← Arrays (lists)</a><a class="pn" href="#async">async and await →</a></div></section>
 <section id="async" data-title="async and await">
 <div class="sec-head"><h1><span class="num">10</span>async and await</h1>
@@ -1883,6 +2110,27 @@ except Exception as error:
 <li>Remove the <code>await</code> from the second call and see what prints.</li>
 <li>Write an async function <code>getName()</code> that waits 100 milliseconds and returns your name, then print it.</li>
 </ol>
+<h2 id="async-iq">Interview questions</h2>
+<p>Easy, medium and hard questions an interviewer might ask on this topic. Answer out loud first, then click to check.</p>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>What is a Promise?</summary><div><p>An object for a value that is not ready yet. It is pending at first, then either fulfilled with a value or rejected with an error. <code>await</code> pauses the function until it is ready. Python's match is a coroutine or a Future from <code>asyncio</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>Why do Playwright calls need await?</summary><div><p>Every browser action takes time, so Playwright returns a Promise. <code>await</code> makes the test wait for the click or the check to finish before going to the next line. And <code>await</code> only works inside an <code>async</code> function, which is why every test body starts with <code>async</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>What happens if you forget await in a test?</summary><div><p>The line starts but the test does not wait for it. You may see: a test that passes even though the check never ran, errors like "Target page, context or browser has been closed", or failures that come and go. A forgotten <code>await</code> on <code>expect(...).toBeVisible()</code> is the classic case. The lint rule <code>@typescript-eslint/no-floating-promises</code> catches it.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>How do you handle errors in async code?</summary><div><p>Use <code>try</code> and <code>catch</code> around the <code>await</code>, like Python's <code>try</code> and <code>except</code>.</p><pre><code class="language-typescript">try {
+  await page.getByRole(&quot;button&quot;, { name: &quot;Pay&quot; }).click();
+} catch (error) {
+  console.log(&quot;Click failed:&quot;, error);
+  throw error; // in a test, usually let it fail
+}
+</code></pre><p>The <code>error</code> has type <code>unknown</code>, so check it before using it, for example <code>error instanceof Error</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>What is the difference between Promise.all, Promise.allSettled and Promise.race?</summary><div><p><code>Promise.all</code> waits for all, and fails as soon as one fails. <code>Promise.allSettled</code> waits for all and tells you which passed and which failed. <code>Promise.race</code> gives the first one to finish. In Playwright, when an action opens something, start waiting before the action:</p><pre><code class="language-typescript">const popupPromise = page.waitForEvent(&quot;popup&quot;);
+await page.getByText(&quot;Open help&quot;).click();
+const popup = await popupPromise;
+</code></pre><p>If you wrote <code>await page.waitForEvent(...)</code> after the click, the popup could already be gone.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>What does this print, and why?</summary><div><pre><code class="language-typescript">console.log(&quot;1&quot;);
+setTimeout(() =&gt; console.log(&quot;2&quot;), 0);
+Promise.resolve().then(() =&gt; console.log(&quot;3&quot;));
+console.log(&quot;4&quot;);
+</code></pre><p><code>1 4 3 2</code>. JavaScript runs on one thread. Normal code runs first (1, 4). Then the Promise callback runs, because Promise jobs (microtasks) go before timers. Then the timer runs (2), even with a delay of 0. Async code does not run in parallel; it waits without blocking.</p></div></details>
 <div class="pager"><a class="pn" href="#objects">← Objects (dicts)</a><a class="pn" href="#classes">Classes and page objects →</a></div></section>
 <section id="classes" data-title="Classes and page objects">
 <div class="sec-head"><h1><span class="num">11</span>Classes and page objects</h1>
@@ -1909,8 +2157,11 @@ print(basket.count())   # 1
 <h2 id="classes-2">TypeScript</h2>
 <pre><code class="language-typescript">class Basket {
   private items: string[] = [];
+  private readonly owner: string;
 
-  constructor(private readonly owner: string) {}
+  constructor(owner: string) {
+    this.owner = owner;
+  }
 
   add(item: string): void {
     this.items.push(item);
@@ -1978,17 +2229,19 @@ console.log(basket.count()); // 1
 </tbody>
 </table>
 <p>Memory hook: <strong>self becomes this, and you need new</strong>.</p>
-<p>The line <code>constructor(private readonly owner: string) {}</code> is a shortcut. It creates <code>this.owner</code> and stores the value in one step.</p>
+<p>You will often see a shortcut in other people's code: <code>constructor(private readonly owner: string) {}</code>, which creates <code>this.owner</code> and stores the value in one step. Your <code>ts-practice</code> project does not allow it, because of the <code>erasableSyntaxOnly</code> setting: Node cannot run it directly. So these notes write the property and <code>this.owner = owner</code> out in full. It works everywhere.</p>
 <h2 id="classes-4">A page object</h2>
 <p>This is the shape of a Playwright page object. It needs the Playwright package, so it runs inside a Playwright project.</p>
-<pre><code class="language-typescript">import { Page, Locator } from &quot;@playwright/test&quot;;
+<pre><code class="language-typescript">import type { Page, Locator } from &quot;@playwright/test&quot;;
 
 export class LoginPage {
+  readonly page: Page;
   readonly emailInput: Locator;
   readonly passwordInput: Locator;
   readonly loginButton: Locator;
 
-  constructor(private readonly page: Page) {
+  constructor(page: Page) {
+    this.page = page;
     this.emailInput = page.locator(&quot;#email&quot;);
     this.passwordInput = page.locator(&quot;#password&quot;);
     this.loginButton = page.locator(&quot;#loginButton&quot;);
@@ -2012,6 +2265,45 @@ export class LoginPage {
 <li>Make two counters with <code>new</code> and show that they count separately.</li>
 <li>Read the page object above and say aloud what each line does.</li>
 </ol>
+<h2 id="classes-iq">Interview questions</h2>
+<p>Easy, medium and hard questions an interviewer might ask on this topic. Answer out loud first, then click to check.</p>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>How do you write a class with a constructor?</summary><div><pre><code class="language-typescript">class Basket {
+  owner: string;
+  items: string[] = [];
+
+  constructor(owner: string) {
+    this.owner = owner;
+  }
+
+  add(item: string): void {
+    this.items.push(item);
+  }
+}
+
+const basket = new Basket(&quot;Sree&quot;);
+</code></pre><p><code>constructor</code> is <code>__init__</code>, <code>this</code> is <code>self</code> but is never written in the inputs, and you need <code>new</code> to make an object.</p></div></details>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>What do public, private and protected mean?</summary><div><p><code>public</code> (the default): anyone can use it. <code>private</code>: only code inside this class. <code>protected</code>: this class and classes that extend it. These are checked by TypeScript only. For privacy that also holds when the code runs, use <code>#items</code>. Python only has the <code>_name</code> convention.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>What is the Page Object Model, and why use it?</summary><div><p>One class per page (or part of a page) that holds its locators and actions, such as <code>LoginPage.login(email, password)</code>. Tests call those methods instead of using selectors directly. Why: when the page changes you fix one class instead of many tests, tests read like steps a person would take, and code is not repeated.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>What does readonly do? Where do you use it in a page object?</summary><div><p>A <code>readonly</code> property can only be set where it is declared or in the constructor. In a page object, the <code>page</code> and the locators are <code>readonly</code>, because they should never be replaced after the object is made.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>How do you share code between page objects with inheritance?</summary><div><pre><code class="language-typescript">import type { Page } from &quot;@playwright/test&quot;;
+
+class BasePage {
+  readonly page: Page;
+  constructor(page: Page) {
+    this.page = page;
+  }
+  async open(path: string): Promise&lt;void&gt; {
+    await this.page.goto(path);
+  }
+}
+
+class LoginPage extends BasePage {
+  constructor(page: Page) {
+    super(page); // must come before using this
+  }
+}
+</code></pre><p><code>extends</code> is Python's <code>class LoginPage(BasePage)</code>, and <code>super(page)</code> is <code>super().__init__(page)</code>. Good to add: keep base classes small, and use composition (one object holding another) when it is not a real "is a" relationship.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>Why can't a constructor be async? What do you do instead?</summary><div><p>A constructor must return the new object straight away, not a Promise, so you cannot <code>await</code> inside it. Two common answers:</p><ul><li>Keep the constructor for simple setup (locators), and put browser work in an async method like <code>await loginPage.open()</code>. This is the normal page-object style.</li><li>A static async factory: <code>static async create(page: Page) { const p = new LoginPage(page); await p.open(); return p; }</code>.</li></ul></div></details>
 <div class="pager"><a class="pn" href="#async">← async and await</a><a class="pn" href="#modules">Import and export →</a></div></section>
 <section id="modules" data-title="Import and export">
 <div class="sec-head"><h1><span class="num">12</span>Import and export</h1>
@@ -2100,6 +2392,17 @@ import Logger from &quot;./logger&quot;;
 <li>Remove the word <code>export</code> and read the error.</li>
 <li>Move <code>helpers.ts</code> into a folder called <code>utils</code> and fix the import path.</li>
 </ol>
+<h2 id="modules-iq">Interview questions</h2>
+<p>Easy, medium and hard questions an interviewer might ask on this topic. Answer out loud first, then click to check.</p>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>What is the difference between a named export and a default export?</summary><div><p>A file can have many named exports: <code>export function login() {}</code>, imported with braces: <code>import { login } from "./auth.ts";</code>. It can have one default export: <code>export default class LoginPage {}</code>, imported without braces and with any name you choose: <code>import LoginPage from "./LoginPage.ts";</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>How does an import compare to Python?</summary><div><p><code>import { test, expect } from "@playwright/test";</code> is Python's <code>from playwright import test, expect</code>. The big difference: in TypeScript, nothing can be imported unless it is marked <code>export</code>. In Python everything in a file can be imported.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>What is import type, and why does your tsconfig need it?</summary><div><p><code>import type { Page } from "@playwright/test";</code> says "I only need this for types". The line is deleted completely before the code runs. With <code>verbatimModuleSyntax</code> on, TypeScript keeps every normal import as written, so importing a type without <code>type</code> is an error, because at run time there is nothing called <code>Page</code> to import.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>Why do many teams prefer named exports?</summary><div><p>The name is the same everywhere it is used, so searching works and renaming is safe. Your editor can suggest and auto-import them. And a typo in a named import is an error, while a default import accepts any name you write.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>What is a barrel file? What is the trade-off?</summary><div><p>An <code>index.ts</code> that re-exports from other files:</p><pre><code class="language-typescript">// pages/index.ts
+export { LoginPage } from &quot;./LoginPage.ts&quot;;
+export { BasketPage } from &quot;./BasketPage.ts&quot;;
+</code></pre><p>Then tests write one import: <code>import { LoginPage, BasketPage } from "../pages/index.ts";</code>. Good: tidy imports. Bad: importing one thing loads the whole folder, and it makes circular imports easier to create. Fine for a small page-object folder.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>What is a circular import, and how do you fix it?</summary><div><p>File A imports B and B imports A. One of them gets a value that is not ready yet, and you see "Cannot access X before initialization" or <code>undefined</code>. Python has the same problem. Fixes: move the shared code into a third file both can import, use <code>import type</code> when only a type is needed (it is removed at run time), or rethink which file owns what.</p></div></details>
 <div class="pager"><a class="pn" href="#classes">← Classes and page objects</a><a class="pn" href="#playwright">First Playwright test →</a></div></section>
 <section id="playwright" data-title="First Playwright test">
 <div class="sec-head"><h1><span class="num">13</span>First Playwright test</h1>
@@ -2241,6 +2544,61 @@ npx playwright show-report
 <li>Run it with <code>--headed</code> and watch the browser.</li>
 <li>Add a third test that opens the page and checks the "Get started" link is visible.</li>
 </ol>
+<h2 id="playwright-iq">Interview questions</h2>
+<p>Easy, medium and hard questions an interviewer might ask on this topic. Answer out loud first, then click to check.</p>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>Write the shape of a basic Playwright test.</summary><div><pre><code class="language-typescript">import { test, expect } from &quot;@playwright/test&quot;;
+
+test(&quot;user can log in&quot;, async ({ page }) =&gt; {
+  await page.goto(&quot;/login&quot;);
+  await page.getByLabel(&quot;Email&quot;).fill(&quot;sree@example.com&quot;);
+  await page.getByRole(&quot;button&quot;, { name: &quot;Log in&quot; }).click();
+  await expect(page.getByText(&quot;Welcome&quot;)).toBeVisible();
+});
+</code></pre><p><code>page</code> is a fixture, given to you like a pytest fixture.</p></div></details>
+<details class="qa iq"><summary><span class="lvl easy">Easy</span>What is a locator?</summary><div><p>A way to find an element, such as <code>page.getByRole("button", { name: "Log in" })</code>. It does not search the page when you create it. It searches every time you act on it, and waits until the element is ready. The preferred order is <code>getByRole</code>, then <code>getByLabel</code>, <code>getByText</code>, and <code>getByTestId</code>, with CSS selectors as a last resort.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>What are auto-waiting and web-first assertions?</summary><div><p>Before an action like <code>click()</code>, Playwright waits until the element is visible, stable, enabled and able to receive the click. Web-first assertions such as <code>await expect(locator).toBeVisible()</code> keep retrying until they pass or time out.</p><pre><code class="language-typescript">await expect(page.getByText(&quot;Saved&quot;)).toBeVisible();    // retries: good
+expect(await page.getByText(&quot;Saved&quot;).isVisible()).toBe(true); // checks once: flaky
+</code></pre><p>So you almost never need <code>waitForTimeout</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl medium">Medium</span>How do you set up and group tests?</summary><div><pre><code class="language-typescript">test.describe(&quot;basket&quot;, () =&gt; {
+  test.beforeEach(async ({ page }) =&gt; {
+    await page.goto(&quot;/&quot;);
+  });
+
+  test(&quot;starts empty&quot;, async ({ page }) =&gt; { /* ... */ });
+});
+</code></pre><p><code>test.describe</code> groups tests like a pytest class. <code>beforeEach</code> and <code>afterEach</code> run around every test. <code>beforeAll</code> and <code>afterAll</code> run once per worker. Each test gets a fresh browser context, so tests don't share cookies.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>How do you make a custom fixture, for example one that gives a page object?</summary><div><pre><code class="language-typescript">// fixtures.ts
+import { test as base } from &quot;@playwright/test&quot;;
+import { LoginPage } from &quot;./pages/LoginPage.ts&quot;;
+
+export const test = base.extend&lt;{ loginPage: LoginPage }&gt;({
+  loginPage: async ({ page }, use) =&gt; {
+    const loginPage = new LoginPage(page);
+    await loginPage.open();
+    await use(loginPage); // the test runs here
+    // clean-up code goes after use()
+  },
+});
+export { expect } from &quot;@playwright/test&quot;;
+</code></pre><p>Tests import <code>test</code> from <code>fixtures.ts</code> and write <code>async ({ loginPage }) =&gt;</code>. It is the same as a pytest fixture with <code>yield</code>: <code>use()</code> is the <code>yield</code>.</p></div></details>
+<details class="qa iq"><summary><span class="lvl hard">Hard</span>How do you log in once and reuse it in every test?</summary><div><p>Use a setup project that logs in and saves the cookies and storage to a file, then point the other projects at that file.</p><pre><code class="language-typescript">// tests/auth.setup.ts
+import { test as setup } from &quot;@playwright/test&quot;;
+
+setup(&quot;log in&quot;, async ({ page }) =&gt; {
+  await page.goto(&quot;/login&quot;);
+  // ... fill the form and submit ...
+  await page.context().storageState({ path: &quot;playwright/.auth/user.json&quot; });
+});
+</code></pre><pre><code class="language-typescript">// playwright.config.ts, inside defineConfig
+projects: [
+  { name: &quot;setup&quot;, testMatch: /.*\.setup\.ts/ },
+  {
+    name: &quot;chromium&quot;,
+    use: { ...devices[&quot;Desktop Chrome&quot;], storageState: &quot;playwright/.auth/user.json&quot; },
+    dependencies: [&quot;setup&quot;],
+  },
+],
+</code></pre><p>Add <code>playwright/.auth</code> to <code>.gitignore</code>, because the file holds real session cookies.</p></div></details>
 <div class="pager"><a class="pn" href="#modules">← Import and export</a><a class="pn" href="#commands">Everyday commands →</a></div></section>
 <section id="commands" data-title="Everyday commands">
 <div class="sec-head"><h1>Everyday commands</h1></div>
