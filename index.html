@@ -72,6 +72,7 @@ a{color:var(--ts)}
 <div class="group"><div class="gtitle">Basics</div><a href="#variables" data-target="variables"><span class="tick"></span>Variables</a><a href="#types" data-target="types"><span class="tick"></span>Data types</a><a href="#strings" data-target="strings"><span class="tick"></span>Strings</a><a href="#conditions" data-target="conditions"><span class="tick"></span>Conditions</a><a href="#loops" data-target="loops"><span class="tick"></span>Loops</a></div>
 <div class="group"><div class="gtitle">Building blocks</div><a href="#functions" data-target="functions"><span class="tick"></span>Functions</a><a href="#arrays" data-target="arrays"><span class="tick"></span>Arrays (lists)</a><a href="#objects" data-target="objects"><span class="tick"></span>Objects (dicts)</a></div>
 <div class="group"><div class="gtitle">For Playwright</div><a href="#async" data-target="async"><span class="tick"></span>async and await</a><a href="#classes" data-target="classes"><span class="tick"></span>Classes and page objects</a><a href="#modules" data-target="modules"><span class="tick"></span>Import and export</a><a href="#playwright" data-target="playwright"><span class="tick"></span>First Playwright test</a></div>
+<div class="group"><div class="gtitle">Reference</div><a href="#commands" data-target="commands"><span class="tick"></span>Everyday commands</a></div>
 <div class="group"><div class="gtitle">Practice</div><a href="#selftest" data-target="selftest"><span class="tick"></span>Check yourself (14 questions)</a></div>
 </nav>
 
@@ -343,7 +344,7 @@ const basket = new Basket(&quot;Sree&quot;);
 <ul>
 <li>One numbered note a day, 30 to 40 minutes. Thirteen notes is about two weeks.</li>
 <li>Read the note, then type every TypeScript example yourself. Do not copy and paste.</li>
-<li>Run each example with <code>npx tsx notes.ts</code>, then change one thing and predict the result before running it again.</li>
+<li>Save each example as <code>src/notes.ts</code> in your <code>ts-practice</code> project (note 01b). Run <code>npm run check</code>, then <code>node src/notes.ts</code>. Then change one thing and predict the result before running it again.</li>
 <li>Do the three practice tasks at the bottom of each note on paper first, then on the laptop.</li>
 <li>Start each day by rewriting yesterday's main example from memory.</li>
 <li>Write the day's trick on one line in your notebook.</li>
@@ -607,9 +608,9 @@ npx playwright test
 </table>
 <h2 id="tools-7">Running one TypeScript file</h2>
 <p>To try the examples in these notes:</p>
-<pre><code class="language-bash">npx tsx notes.ts
+<pre><code class="language-bash">node notes.ts
 </code></pre>
-<p>This is the same as <code>python notes.py</code>.</p>
+<p>This is the same as <code>python notes.py</code>. It needs Node 22.18 or newer. Node runs the file but does not check the types, so check first with <code>npx tsc --noEmit</code> (see <a href="#commands">Everyday commands</a>).</p>
 <h2 id="tools-8">Commands for every day</h2>
 <table>
 <thead>
@@ -2240,12 +2241,170 @@ npx playwright show-report
 <li>Run it with <code>--headed</code> and watch the browser.</li>
 <li>Add a third test that opens the page and checks the "Get started" link is visible.</li>
 </ol>
-<div class="pager"><a class="pn" href="#modules">← Import and export</a><a class="pn" href="#selftest">Check yourself →</a></div></section>
+<div class="pager"><a class="pn" href="#modules">← Import and export</a><a class="pn" href="#commands">Everyday commands →</a></div></section>
+<section id="commands" data-title="Everyday commands">
+<div class="sec-head"><h1>Everyday commands</h1></div>
+<p>A cheat sheet to keep open while you work. Every command is for Windows <strong>Command Prompt</strong> (<code>cmd</code>), with the Python command you already know next to it. You don't need to learn this page; come back to it when you forget something.</p>
+<h2 id="commands-1">The one rule: check, then run</h2>
+<p><code>node</code> runs your code but never checks the types. <code>tsc</code> checks the types but never runs anything. So every time, do both, in this order:</p>
+<pre><code class="language-bash">npm run check
+npm start
+</code></pre>
+<p>Memory trick: <strong>tsc is the teacher, node is the runner</strong>. The teacher marks your homework, the runner just runs, even with mistakes in it.</p>
+<p>Before any npm or npx command, make sure you are <strong>inside the project folder</strong> (the folder with <code>package.json</code>). Most "it doesn't work" problems are the wrong folder.</p>
+<h2 id="commands-2">Python next to TypeScript</h2>
+<table>
+<thead>
+<tr>
+<th>What you want</th>
+<th class="py">Python</th>
+<th class="ts">TypeScript / npm</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Run a file</td><td><code>python hello.py</code></td><td><code>node src/hello.ts</code></td></tr>
+<tr><td>Check the types</td><td><code>mypy hello.py</code></td><td><code>npx tsc --noEmit</code></td></tr>
+<tr><td>Rerun every time you save</td><td>(needs a tool)</td><td><code>node --watch src/hello.ts</code></td></tr>
+<tr><td>Start a new project</td><td><code>python -m venv venv</code></td><td><code>npm init -y</code></td></tr>
+<tr><td>Switch the environment on</td><td><code>venv\Scripts\activate</code></td><td>Nothing, just <code>cd</code> into the folder</td></tr>
+<tr><td>Install a tool for development</td><td><code>pip install mypy</code></td><td><code>npm install -D typescript</code></td></tr>
+<tr><td>Install a package the code uses</td><td><code>pip install requests</code></td><td><code>npm install dayjs</code></td></tr>
+<tr><td>Install everything after a git clone</td><td><code>pip install -r requirements.txt</code></td><td><code>npm install</code></td></tr>
+<tr><td>Remove a package</td><td><code>pip uninstall requests</code></td><td><code>npm uninstall dayjs</code></td></tr>
+<tr><td>See what is installed</td><td><code>pip list</code></td><td><code>npm ls</code></td></tr>
+<tr><td>See what is out of date</td><td><code>pip list --outdated</code></td><td><code>npm outdated</code></td></tr>
+<tr><td>Where packages live</td><td><code>venv\</code></td><td><code>node_modules\</code></td></tr>
+<tr><td>List of packages</td><td><code>requirements.txt</code></td><td><code>package.json</code></td></tr>
+<tr><td>Exact locked versions</td><td>(pip freeze output)</td><td><code>package-lock.json</code></td></tr>
+<tr><td>Run a tool from the project</td><td><code>python -m pytest</code></td><td><code>npx playwright test</code></td></tr>
+<tr><td>Check the version</td><td><code>python --version</code></td><td><code>node --version</code></td></tr>
+<tr><td>Open the interactive prompt</td><td><code>python</code></td><td><code>node</code> (type <code>.exit</code> to leave)</td></tr>
+</tbody>
+</table>
+<p>Memory trick: <strong>npm installs, npx runs</strong>. Think "npm = pip", "npx = python -m".</p>
+<h2 id="commands-3">Your npm scripts</h2>
+<p>These are the four shortcuts you added to <code>package.json</code> in note 01b.</p>
+<table>
+<thead>
+<tr>
+<th>Type this</th>
+<th>It really runs</th>
+<th>Use it to</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>npm run check</code></td><td><code>tsc --noEmit</code></td><td>Check the types, build nothing</td></tr>
+<tr><td><code>npm start</code></td><td><code>node src/hello.ts</code></td><td>Run the code</td></tr>
+<tr><td><code>npm run dev</code></td><td><code>node --watch src/hello.ts</code></td><td>Rerun every time you save. Stop with <code>Ctrl+C</code></td></tr>
+<tr><td><code>npm run build</code></td><td><code>tsc</code></td><td>Check, then write plain JavaScript into <code>dist</code></td></tr>
+<tr><td><code>npm run</code></td><td>(nothing)</td><td>List all the scripts in this project</td></tr>
+</tbody>
+</table>
+<p><code>npm start</code> and <code>npm test</code> work without <code>run</code>. Every other script needs <code>run</code>.</p>
+<p>To run a different file, call node directly: <code>node src/maths.ts</code>.</p>
+<h2 id="commands-4">A normal practice session</h2>
+<p>Open two Command Prompt windows in the project folder.</p>
+<pre><code class="language-bash">cd %USERPROFILE%\Downloads\ts-practice
+npx tsc --noEmit --watch
+</code></pre>
+<p>Window 1 keeps checking types every time you save.</p>
+<pre><code class="language-bash">cd %USERPROFILE%\Downloads\ts-practice
+npm run dev
+</code></pre>
+<p>Window 2 keeps rerunning the code every time you save. Now edit, save, and read both windows. Press <code>Ctrl+C</code> in each to stop.</p>
+<h2 id="commands-5">Command Prompt basics</h2>
+<table>
+<thead>
+<tr>
+<th>What you want</th>
+<th>Command Prompt</th>
+<th>Mac / Linux, for comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Where am I?</td><td><code>cd</code></td><td><code>pwd</code></td></tr>
+<tr><td>List files</td><td><code>dir</code></td><td><code>ls</code></td></tr>
+<tr><td>Go into a folder</td><td><code>cd src</code></td><td><code>cd src</code></td></tr>
+<tr><td>Go up one folder</td><td><code>cd ..</code></td><td><code>cd ..</code></td></tr>
+<tr><td>Make a folder</td><td><code>mkdir src</code></td><td><code>mkdir src</code></td></tr>
+<tr><td>Show a file</td><td><code>type package.json</code></td><td><code>cat package.json</code></td></tr>
+<tr><td>Delete a folder</td><td><code>rmdir /s /q node_modules</code></td><td><code>rm -rf node_modules</code></td></tr>
+<tr><td>Clear the screen</td><td><code>cls</code></td><td><code>clear</code></td></tr>
+<tr><td>Open the folder in VS Code</td><td><code>code .</code></td><td><code>code .</code></td></tr>
+<tr><td>Stop a running command</td><td><code>Ctrl+C</code></td><td><code>Ctrl+C</code></td></tr>
+<tr><td>Last command again</td><td>Up arrow</td><td>Up arrow</td></tr>
+</tbody>
+</table>
+<h2 id="commands-6">Playwright commands</h2>
+<p>You will use these from note 13 on. First, make a Playwright project once (choose TypeScript when it asks):</p>
+<pre><code class="language-bash">npm init playwright@latest
+</code></pre>
+<p>Then, every day:</p>
+<table>
+<thead>
+<tr>
+<th>What you want</th>
+<th class="py">pytest (Python)</th>
+<th class="ts">Playwright (TypeScript)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Run all tests</td><td><code>pytest</code></td><td><code>npx playwright test</code></td></tr>
+<tr><td>Run one file</td><td><code>pytest tests/test_login.py</code></td><td><code>npx playwright test tests/login.spec.ts</code></td></tr>
+<tr><td>Run tests whose name matches</td><td><code>pytest -k login</code></td><td><code>npx playwright test -g "login"</code></td></tr>
+<tr><td>Watch the browser</td><td><code>pytest --headed</code></td><td><code>npx playwright test --headed</code></td></tr>
+<tr><td>One browser only</td><td><code>pytest --browser chromium</code></td><td><code>npx playwright test --project=chromium</code></td></tr>
+<tr><td>Rerun only what failed</td><td><code>pytest --lf</code></td><td><code>npx playwright test --last-failed</code></td></tr>
+<tr><td>Run one at a time</td><td>(the default)</td><td><code>npx playwright test --workers=1</code></td></tr>
+<tr><td>Step through a test</td><td><code>PWDEBUG=1 pytest</code></td><td><code>npx playwright test --debug</code></td></tr>
+<tr><td>Open the visual test runner</td><td>(none)</td><td><code>npx playwright test --ui</code></td></tr>
+<tr><td>See the last HTML report</td><td>(plugin)</td><td><code>npx playwright show-report</code></td></tr>
+<tr><td>Record a test by clicking</td><td><code>playwright codegen</code></td><td><code>npx playwright codegen https://example.com</code></td></tr>
+<tr><td>Record a trace</td><td><code>pytest --tracing on</code></td><td><code>npx playwright test --trace on</code></td></tr>
+<tr><td>Open a trace file</td><td><code>playwright show-trace trace.zip</code></td><td><code>npx playwright show-trace trace.zip</code></td></tr>
+<tr><td>Download the browsers</td><td><code>playwright install</code></td><td><code>npx playwright install</code></td></tr>
+</tbody>
+</table>
+<p>Memory trick: <strong>--ui to explore, --headed to watch, --debug to stop and step</strong>.</p>
+<p>You can mix them, for example: <code>npx playwright test tests/login.spec.ts --project=chromium --headed</code>.</p>
+<h2 id="commands-7">Common errors and fixes</h2>
+<table>
+<thead>
+<tr>
+<th>You see</th>
+<th>What it means</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>'node' is not recognized as an internal or external command</code></td><td>Node is not installed, or the terminal was open before you installed it</td><td>Install the LTS from nodejs.org, then close and reopen Command Prompt</td></tr>
+<tr><td><code>npm error enoent Could not read package.json</code></td><td>You are in the wrong folder</td><td><code>cd</code> into the project folder, the one with <code>package.json</code>. Check with <code>dir</code></td></tr>
+<tr><td><code>Need to install the following packages: tsx</code></td><td>You typed <code>npx tsx</code>. tsx is not installed, and you don't need it: Node 22.18 and newer runs <code>.ts</code> files itself</td><td>Press <code>n</code>, then use <code>node src/hello.ts</code></td></tr>
+<tr><td>An error that mentions <code>CommonJS</code>, <code>require</code>, or "Cannot use import statement outside a module"</td><td><code>package.json</code> has no <code>"type": "module"</code></td><td><code>npm pkg set type=module</code></td></tr>
+<tr><td><code>Cannot find module '.../src/greet'</code> or <code>Relative import paths need explicit file extensions</code></td><td>The import is missing its file ending</td><td>Write <code>import { greet } from "./greet.ts";</code> with <code>.ts</code></td></tr>
+<tr><td><code>Cannot find name 'console'</code> or <code>Cannot find name 'process'</code></td><td>TypeScript doesn't know about Node</td><td><code>npm install -D @types/node</code> and keep <code>"types": ["node"]</code> in <code>tsconfig.json</code></td></tr>
+<tr><td><code>error TS2322: Type 'string' is not assignable to type 'number'</code></td><td>A real type mistake. This is tsc doing its job</td><td>Fix the value or the type on that line. The line number is in the message</td></tr>
+<tr><td><code>ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX</code> or a tsc error about <code>erasableSyntaxOnly</code></td><td>You used a feature Node can't run directly, usually <code>enum</code></td><td>Use a union type instead: <code>type Browser = "chromium" | "firefox";</code></td></tr>
+<tr><td><code>running scripts is disabled on this system</code></td><td>You are in PowerShell, which blocks npm's scripts</td><td>Use Command Prompt, or run once: <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></td></tr>
+<tr><td><code>Executable doesn't exist at ...ms-playwright...</code></td><td>Playwright's browsers are not downloaded</td><td><code>npx playwright install</code></td></tr>
+<tr><td>Something strange after changing packages</td><td><code>node_modules</code> got into a bad state</td><td><code>rmdir /s /q node_modules</code>, then <code>npm install</code></td></tr>
+</tbody>
+</table>
+<p>Memory trick: when something breaks, ask <strong>"Am I in the right folder?"</strong> first. It fixes half of all problems.</p>
+<h2 id="commands-8">Version checks</h2>
+<p>Run these when something behaves oddly, or before asking for help:</p>
+<pre><code class="language-bash">node --version
+npm --version
+npx tsc --version
+npx playwright --version
+</code></pre>
+<p>Node should be 22.18 or newer, and TypeScript 7.x.</p>
+<div class="pager"><a class="pn" href="#playwright">← First Playwright test</a><a class="pn" href="#selftest">Check yourself →</a></div></section>
 <section id="selftest" data-title="Check yourself">
 <div class="sec-head"><h1>Check yourself</h1></div>
 <p>Say the answer out loud first, then click to check. No notes, no AI: the best way to make it stick.</p>
 <details class="qa"><summary><span class="qn">1</span>What does Node do, and what is it in Python terms?</summary><div>Node runs JavaScript and TypeScript on your computer. It is the Python interpreter of this world.</div></details><details class="qa"><summary><span class="qn">2</span>What is npm, and what is it in Python terms?</summary><div>npm installs packages. It is pip. <code>package.json</code> is your <code>requirements.txt</code>.</div></details><details class="qa"><summary><span class="qn">3</span>Why is there no venv in a TypeScript project?</summary><div>Packages go into a <code>node_modules</code> folder inside each project, so every project is already separate.</div></details><details class="qa"><summary><span class="qn">4</span><code>const</code> or <code>let</code>: which is the default?</summary><div><code>const</code>. Use <code>let</code> only when the value must change later, like a counter.</div></details><details class="qa"><summary><span class="qn">5</span>How do you write the Python f-string <code>f"Hi {name}"</code> in TypeScript?</summary><div>With backticks and a dollar: <code>`Hi ${name}`</code>.</div></details><details class="qa"><summary><span class="qn">6</span>Is it <code>name.length</code> or <code>name.length()</code>?</summary><div><code>name.length</code>. It is a property, so no brackets.</div></details><details class="qa"><summary><span class="qn">7</span>Which equals sign do you use to compare?</summary><div><code>===</code> (and <code>!==</code>). It checks the value and the type, so <code>5 === "5"</code> is false.</div></details><details class="qa"><summary><span class="qn">8</span>How do you write Python's <code>and</code>, <code>or</code> and <code>not</code>?</summary><div><code>&amp;&amp;</code>, <code>||</code> and <code>!</code>.</div></details><details class="qa"><summary><span class="qn">9</span>Which loop goes through the items of an array?</summary><div><code>for (const item of items)</code>. Remember: <b>of</b> gives the items.</div></details><details class="qa"><summary><span class="qn">10</span>What is <code>(a, b) =&gt; a + b</code>?</summary><div>An arrow function: a short function with two inputs that returns their sum. Like a Python lambda, but used much more.</div></details><details class="qa"><summary><span class="qn">11</span>What is Python's <code>[x * 2 for x in nums]</code> in TypeScript?</summary><div><code>nums.map(x =&gt; x * 2)</code>. For picking items, use <code>filter</code>.</div></details><details class="qa"><summary><span class="qn">12</span>What happens if you forget <code>await</code> before a Playwright action?</summary><div>The line does not wait. The test moves on too early and fails in strange ways, or passes when it should not.</div></details><details class="qa"><summary><span class="qn">13</span>What is <code>self</code> in a TypeScript class?</summary><div><code>this</code>. And you create an object with <code>new</code>: <code>new LoginPage(page)</code>.</div></details><details class="qa"><summary><span class="qn">14</span>How do you run your Playwright tests?</summary><div><code>npx playwright test</code>. Add <code>--ui</code> to watch them in the UI mode.</div></details>
-<div class="pager"><a class="pn" href="#playwright">← First Playwright test</a><a class="pn" href="#overview">Back to the start ↺</a></div></section>
+<div class="pager"><a class="pn" href="#commands">← Everyday commands</a><a class="pn" href="#overview">Back to the start ↺</a></div></section>
 <footer>Notes for learning TypeScript for Playwright, coming from Python. Tick a topic only when you can explain it out loud without looking.</footer>
 </main>
 </div>
