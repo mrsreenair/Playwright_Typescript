@@ -105,6 +105,16 @@ strong{color:var(--ts)}
 .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px}
 .pn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600}
 .pn:hover{border-color:var(--ts)}
+.pager .pn:last-child{margin-left:auto;background:var(--ts);border-color:var(--ts);color:#fff}
+.pager .pn:last-child:hover{filter:brightness(1.1)}
+body.paged main section{display:none;border-bottom:0}
+body.paged main section.current{display:block}
+.topnav{display:none;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;font-size:14px;color:var(--mute)}
+body.paged .topnav{display:flex}
+.topnav .tn{display:inline-flex;gap:8px}
+.topnav a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600}
+.topnav a:hover{border-color:var(--ts)}
+.topnav a[aria-disabled="true"]{opacity:.4;pointer-events:none}
 .qa{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--panel)}
 .qa summary{display:flex;gap:12px;align-items:baseline;padding:14px 16px;cursor:pointer;font-weight:600;list-style:none}
 .qa summary::-webkit-details-marker{display:none}
@@ -119,6 +129,7 @@ mark{background:color-mix(in srgb,var(--py) 45%,transparent);color:inherit;borde
 footer{color:var(--mute);font-size:14px;padding-top:10px}
 </style>
 <main id="main">
+<div class="topnav" id="topnav"><span id="tpos"></span><span class="tn"><a id="tprev" href="#">← Previous</a><a id="tnext" href="#">Next →</a></span></div>
 <section id="overview" data-title="Overview: side by side">
 <div class="sec-head"><h1>Overview: side by side</h1>
 <label class="done"><input type="checkbox" data-id="overview"> Learned</label></div>
@@ -2816,15 +2827,36 @@ document.getElementById('burger').addEventListener('click', () => side.classList
 side.addEventListener('click', e => { if (e.target.closest('a')) side.classList.remove('open'); });
 const links = {}; side.querySelectorAll('a').forEach(a => links[a.dataset.target] = a);
 const secs = [...document.querySelectorAll('main section')];
-const spy = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (en.isIntersecting) {
-      Object.values(links).forEach(a => a.classList.remove('active'));
-      const a = links[en.target.id]; if (a) a.classList.add('active');
-    }
-  });
-}, { rootMargin: '-20% 0px -70% 0px' });
-secs.forEach(s => spy.observe(s));
+// one topic at a time
+document.body.classList.add('paged');
+const tprev = document.getElementById('tprev'), tnext = document.getElementById('tnext'), tpos = document.getElementById('tpos');
+let currentSec = null;
+function show(scrollTarget) {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const el = id ? document.getElementById(id) : null;
+  const sec = (el && el.closest('main section')) || secs[0];
+  if (sec !== currentSec) {
+    secs.forEach(x => x.classList.toggle('current', x === sec));
+    currentSec = sec;
+    Object.values(links).forEach(a => a.classList.remove('active'));
+    const a = links[sec.id]; if (a) { a.classList.add('active'); a.scrollIntoView({ block: 'nearest' }); }
+    const i = secs.indexOf(sec);
+    tpos.textContent = 'Page ' + (i + 1) + ' of ' + secs.length + ': ' + sec.dataset.title;
+    const p = secs[i - 1], n = secs[i + 1];
+    tprev.href = p ? '#' + p.id : '#'; tprev.setAttribute('aria-disabled', !p);
+    tnext.href = n ? '#' + n.id : '#'; tnext.setAttribute('aria-disabled', !n);
+    document.title = sec.dataset.title + ' · Playwright + TypeScript Notes';
+  }
+  if (el && el !== sec) el.scrollIntoView();
+  else window.scrollTo(0, 0);
+}
+addEventListener('hashchange', show);
+show();
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight' && tnext.getAttribute('aria-disabled') !== 'true') location.hash = tnext.getAttribute('href');
+  if (e.key === 'ArrowLeft' && tprev.getAttribute('aria-disabled') !== 'true') location.hash = tprev.getAttribute('href');
+});
 
 // search
 const q = document.getElementById('q'), res = document.getElementById('results');
