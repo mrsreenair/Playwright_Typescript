@@ -15,7 +15,7 @@ jobs:
           python-version: "3.13"
       - run: pip install -r requirements.txt
       - run: playwright install --with-deps chromium
-      - run: curl --retry 20 --retry-delay 3 --retry-all-errors -o shop.html http://localhost:3000
+      - run: curl --retry 20 --retry-all-errors http://localhost:3000
       - run: python -m pytest -m smoke --html=report.html --self-contained-html
       - uses: actions/upload-artifact@v7
         if: always()
